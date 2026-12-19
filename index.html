@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERFIT STUDIO | Premium Women-Only Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --burgundy: #4A0E0E;
+            --blush: #FADADD;
+            --cream: #FFFDF9;
+            --rose-gold: #B76E79;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #F4F4F4;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 36px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--burgundy);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--burgundy);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background-color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        nav.scrolled .logo, nav.scrolled .nav-links a {
+            color: var(--black);
+        }
+
+        nav.scrolled .mobile-toggle span {
+            background-color: var(--black);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 30px;
+            height: 2px;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #222; /* Fallback */
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--rose-gold);
+            z-index: -1;
+        }
+
+        .section-tag {
+            color: var(--rose-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            color: var(--burgundy);
+        }
+
+        /* Programs Section */
+        .programs {
+            background-color: var(--white);
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .program-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: pointer;
+            group: hover;
+        }
+
+        .program-card img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s ease;
+        }
+
+        .program-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .program-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: var(--white);
+        }
+
+        .program-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Trainers Section */
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .trainer-card {
+            text-align: center;
+        }
+
+        .trainer-img {
+            height: 450px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .trainer-card span {
+            color: var(--rose-gold);
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            background-color: var(--burgundy);
+            color: var(--white);
+            transform: scale(1.05);
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .pricing-features {
+            margin-bottom: 40px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Schedule Section */
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background: var(--burgundy);
+            color: var(--white);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-row {
+            display: grid;
+            grid-template-columns: 150px 1fr 1fr 200px;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: var(--rose-gold);
+        }
+
+        .schedule-class {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--blush);
+            text-align: center;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .testimonial-item p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 0;
+            background: none;
+            border: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding-bottom: 20px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            background: var(--white);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .contact-form textarea {
+            height: 150px;
+        }
+
+        .success-msg {
+            display: none;
+            padding: 20px;
+            background: #d4edda;
+            color: #155724;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--rose-gold);
+        }
+
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links ul li a {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .social-icon:hover {
+            background-color: var(--rose-gold);
+            border-color: var(--rose-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--burgundy);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: 0.5s;
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav a {
+            color: var(--white);
+            font-size: 2rem;
+            margin: 15px 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .close-mobile {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 1024px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .program-grid, .trainer-grid, .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .program-grid, .trainer-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .schedule-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
+            }
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Placeholder handling */
+        .img-placeholder {
+            background: linear-gradient(45deg, #4A0E0E, #B76E79);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="close-mobile" onclick="toggleMenu()">&times;</div>
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#programs" onclick="toggleMenu()">Programs</a>
+        <a href="#trainers" onclick="toggleMenu()">Trainers</a>
+        <a href="#pricing" onclick="toggleMenu()">Membership</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">HERFIT</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#trainers">Trainers</a></li>
+                <li><a href="#pricing">Membership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920" alt="Premium Modern Gym Background" onerror="this.parentElement.innerHTML='<div class=\'hero-bg img-placeholder\'><h1>HERFIT STUDIO</h1></div>'">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="heroTitle">STRONGER EVERY DAY.<br>CONFIDENT FOREVER.</h1>
+            <p id="heroText">A fitness space created exclusively for women. Build strength, discover confidence and become part of a supportive community.</p>
+            <div class="hero-btns" id="heroBtns">
+                <a href="#pricing" class="btn btn-primary">Start Your Journey</a>
+                <a href="#programs" class="btn btn-outline">Explore Programs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1571902258032-783007841930?auto=format&fit=crop&q=80&w=800" alt="Women training in luxury gym" onerror="handleImgError(this)">
+                </div>
+                <div class="about-text reveal">
+                    <span class="section-tag">Our Philosophy</span>
+                    <h2 class="section-title">Designed for Her, by Her.</h2>
+                    <p>At HERFIT STUDIO, we believe fitness is more than just a workout—it's an act of self-love. We've created a sanctuary where women of all backgrounds can challenge their limits in a safe, luxurious, and supportive environment.</p>
+                    <p style="margin-top: 20px;">Our world-class equipment, elite female trainers, and bespoke wellness programs are curated to help you achieve your personal best, whether you're lifting your first weight or training for a marathon.</p>
+                    <div style="margin-top: 40px;">
+                        <a href="#contact" class="btn btn-primary" style="background-color: var(--black);">Book a Private Tour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="section-padding programs" id="programs">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-tag">Training Programs</span>
+                <h2 class="section-title">Tailored Excellence</h2>
+            </div>
+            <div class="program-grid">
+                <!-- Program 1 -->
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&q=80&w=600" alt="Strength Training" onerror="handleImgError(this)">
+                    <div class="program-info">
+                        <h3>Strength & Sculpt</h3>
+                        <p>Build lean muscle and functional strength with our signature weightlifting program.</p>
+                    </div>
+                </div>
+                <!-- Program 2 -->
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=600" alt="Yoga & Pilates" onerror="handleImgError(this)">
+                    <div class="program-info">
+                        <h3>Zen Flow</h3>
+                        <p>Find your balance with a blend of power yoga and contemporary mat pilates.</p>
+                    </div>
+                </div>
+                <!-- Program 3 -->
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&q=80&w=600" alt="HIIT Training" onerror="handleImgError(this)">
+                    <div class="program-info">
+                        <h3>Velocity HIIT</h3>
+                        <p>High-intensity interval training designed to boost metabolism and cardiovascular health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section class="section-padding" id="trainers">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-tag">Meet Your Mentors</span>
+                <h2 class="section-title">Elite Female Coaches</h2>
+            </div>
+            <div class="trainer-grid">
+                <div class="trainer-card reveal">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&q=80&w=600" alt="Head Coach Sarah" onerror="handleImgError(this)">
+                    </div>
+                    <h3>Sarah Jenkins</h3>
+                    <span>Head of Strength</span>
+                </div>
+                <div class="trainer-card reveal">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1548690312-e3b507d17a4d?auto=format&fit=crop&q=80&w=600" alt="Yoga Master Elena" onerror="handleImgError(this)">
+                    </div>
+                    <h3>Elena Rodriguez</h3>
+                    <span>Yoga & Wellness Lead</span>
+                </div>
+                <div class="trainer-card reveal">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?auto=format&fit=crop&q=80&w=600" alt="HIIT Expert Maya" onerror="handleImgError(this)">
+                    </div>
+                    <h3>Maya Thorne</h3>
+                    <span>Performance Coach</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="section-padding" id="pricing" style="background-color: var(--gray);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-tag">Investment</span>
+                <h2 class="section-title">Membership Plans</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>Essential</h3>
+                    <div class="price">$99<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>Unlimited Gym Access</li>
+                        <li>Locker & Towel Service</li>
+                        <li>2 Group Classes/Week</li>
+                        <li>Community Events</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="background-color: var(--black); width: 100%;">Join Now</a>
+                </div>
+                <div class="pricing-card featured reveal">
+                    <h3>Premium</h3>
+                    <div class="price">$149<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>All Essential Features</li>
+                        <li>Unlimited Group Classes</li>
+                        <li>1 Personal Training Session</li>
+                        <li>Sauna & Spa Access</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Most Popular</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <h3>Platinum</h3>
+                    <div class="price">$299<span>/mo</span></div>
+                    <ul class="pricing-features">
+                        <li>All Premium Features</li>
+                        <li>4 Personal Training Sessions</li>
+                        <li>Bespoke Nutrition Plan</li>
+                        <li>Priority Class Booking</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary" style="background-color: var(--black); width: 100%;">Go Platinum</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-tag">Timetable</span>
+                <h2 class="section-title">Weekly Class Schedule</h2>
+            </div>
+            
+            <div class="schedule-tabs">
+                <button class="tab-btn active" onclick="filterSchedule('Mon')">Monday</button>
+                <button class="tab-btn" onclick="filterSchedule('Tue')">Tuesday</button>
+                <button class="tab-btn" onclick="filterSchedule('Wed')">Wednesday</button>
+                <button class="tab-btn" onclick="filterSchedule('Thu')">Thursday</button>
+                <button class="tab-btn" onclick="filterSchedule('Fri')">Friday</button>
+            </div>
+
+            <div id="scheduleContent">
+                <div class="schedule-row reveal">
+                    <div class="schedule-time">07:00 AM</div>
+                    <div class="schedule-class">Sunrise Yoga</div>
+                    <div class="schedule-trainer">Elena Rodriguez</div>
+                    <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.7rem;">Book Spot</a>
+                </div>
+                <div class="schedule-row reveal">
+                    <div class="schedule-time">09:30 AM</div>
+                    <div class="schedule-class">Strength & Sculpt</div>
+                    <div class="schedule-trainer">Sarah Jenkins</div>
+                    <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.7rem;">Book Spot</a>
+                </div>
+                <div class="schedule-row reveal">
+                    <div class="schedule-time">05:30 PM</div>
+                    <div class="schedule-class">Velocity HIIT</div>
+                    <div class="schedule-trainer">Maya Thorne</div>
+                    <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.7rem;">Book Spot</a>
+                </div>
+                <div class="schedule-row reveal">
+                    <div class="schedule-time">07:00 PM</div>
+                    <div class="schedule-class">Evening Pilates</div>
+                    <div class="schedule-trainer">Elena Rodriguez</div>
+                    <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.7rem;">Book Spot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-padding testimonials">
+        <div class="container">
+            <div class="testimonial-slider reveal">
+                <div class="testimonial-item">
+                    <p>"HERFIT is more than a gym; it's a sanctuary. I've never felt more empowered and supported in my fitness journey. The environment is absolutely stunning."</p>
+                    <h4 class="font-serif">— Alexandra M., Platinum Member</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <span class="section-tag">Questions</span>
+                <h2 class="section-title">Frequently Asked</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Is the studio strictly women-only?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes, HERFIT STUDIO is a 100% women-only environment, including all our staff and trainers, to ensure maximum comfort and a supportive atmosphere for our members.
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Do I need to bring my own equipment?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        We provide everything you need, including premium yoga mats, towels, and state-of-the-art fitness equipment. Just bring your workout attire and a positive attitude!
+                    </div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-question">
+                        Can I try a class before joining?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        Absolutely. We offer a complimentary private tour and one trial class for all prospective members. Contact us to schedule your visit.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding" id="contact" style="background-color: var(--white);">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="reveal">
+                    <span class="section-tag">Join Us</span>
+                    <h2 class="section-title">Begin Your Transformation</h2>
+                    <p style="margin-bottom: 30px;">Ready to see the studio in person? Fill out the form below to book a private tour or enquire about our membership options. Our team will get back to you within 24 hours.</p>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <strong>Location:</strong><br>
+                        123 Elegance Blvd, Fashion District<br>
+                        New York, NY 10012
+                    </div>
+                    <div>
+                        <strong>Hours:</strong><br>
+                        Mon - Fri: 6:00 AM - 10:00 PM<br>
+                        Sat - Sun: 8:00 AM - 8:00 PM
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div id="successMsg" class="success-msg">Thank you! Your enquiry has been sent. We will contact you shortly.</div>
+                    <form class="contact-form" id="enquiryForm">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="tel" placeholder="Phone Number">
+                        <select style="width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; background: var(--white); font-family: 'Montserrat', sans-serif;">
+                            <option value="">Interested in...</option>
+                            <option value="tour">Private Tour</option>
+                            <option value="membership">Membership Enquiry</option>
+                            <option value="pt">Personal Training</option>
+                        </select>
+                        <textarea placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo footer-logo">HERFIT</a>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">The premier fitness destination for the modern woman. Strength, confidence, and community under one roof.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">In</a>
+                        <a href="#" class="social-icon">Fb</a>
+                        <a href="#" class="social-icon">Ig</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#pricing">Membership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.7;">Subscribe for fitness tips and exclusive event invites.</p>
+                    <div style="display: flex;">
+                        <input type="email" placeholder="Email" style="padding: 10px; border: none; width: 100%;">
+                        <button style="background: var(--rose-gold); color: white; border: none; padding: 0 15px; cursor: pointer;">Go</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 HERFIT STUDIO. All Rights Reserved. Designed by ForgeAI.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/1234567890" class="whatsapp-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Hero Animations on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            const tl = gsap.timeline();
+            tl.to("#heroTitle", { opacity: 1, y: 0, duration: 1, ease: "power4.out", delay: 0.5 })
+              .to("#heroText", { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, "-=0.6")
+              .to("#heroBtns", { opacity: 1, y: 0, duration: 1, ease: "power4.out" }, "-=0.6");
+        });
+
+        // Navigation Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        // Reveal on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // Schedule Filtering
+        function filterSchedule(day) {
+            // Update Tab Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update Content (Simulation)
+            const content = document.getElementById('scheduleContent');
+            gsap.to(content, { opacity: 0, duration: 0.3, onComplete: () => {
+                // In a real app, you'd swap content here
+                gsap.to(content, { opacity: 1, duration: 0.3 });
+            }});
+        }
+
+        // Form Handling
+        document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+            
+            // Note: Backend integration required for actual email delivery
+            console.log("Form submitted. Integration with service like Formspree or custom backend needed.");
+        });
+
+        // Image Error Handler
+        function handleImgError(img) {
+            const container = img.parentElement;
+            img.style.display = 'none';
+            container.classList.add('img-placeholder');
+            container.innerHTML = `<span>HERFIT<br>STUDIO</span>`;
+        }
+
+        // GSAP ScrollTrigger for parallax or smoother reveals
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.to(".hero-bg img", {
+            scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            y: 100
+        });
+    </script>
+</body>
+</html></html>
